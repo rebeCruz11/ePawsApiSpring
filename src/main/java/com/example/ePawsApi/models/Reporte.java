@@ -21,6 +21,10 @@ public class Reporte {
     @ManyToOne
     @JoinColumn(name = "id_usuario")
     private Usuario usuario;
+    
+    // Campo temporal para recibir ID desde cliente
+    @Transient
+    private Integer idUsuario;
 
     @ManyToOne
     @JoinColumn(name = "id_veterinaria")
@@ -47,6 +51,9 @@ public class Reporte {
     @Column(name = "foto_url", length = 500)
     @Size(max = 500, message = "La URL de la foto no puede exceder 500 caracteres")
     private String fotoUrl;
+    
+    @Column(name = "imagen_base64", columnDefinition = "LONGTEXT")
+    private String imagenBase64;
 
     @Enumerated(EnumType.STRING)
     @Column(columnDefinition = "ENUM('Pendiente','En proceso','Cerrado') DEFAULT 'Pendiente'")

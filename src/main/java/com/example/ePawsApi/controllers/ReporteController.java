@@ -1,6 +1,8 @@
 package com.example.ePawsApi.controllers;
 
 import com.example.ePawsApi.models.Reporte;
+import com.example.ePawsApi.models.Usuario;
+import com.example.ePawsApi.repositories.UsuarioRepository;
 import com.example.ePawsApi.services.ReporteService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -19,6 +21,7 @@ import java.util.HashMap;
 @Validated
 public class ReporteController {
     private final ReporteService reporteService;
+    private final UsuarioRepository usuarioRepository;
 
     @GetMapping
     public ResponseEntity<List<Reporte>> obtenerTodos() {
@@ -55,6 +58,13 @@ public class ReporteController {
     @PostMapping
     public ResponseEntity<?> crear(@Valid @RequestBody Reporte reporte) {
         try {
+            // Si viene idUsuario en el JSON, cargar el usuario
+            if (reporte.getUsuario() == null && reporte.getIdUsuario() != null) {
+                Usuario usuario = usuarioRepository.findById(reporte.getIdUsuario())
+                    .orElseThrow(() -> new RuntimeException("Usuario no encontrado con ID: " + reporte.getIdUsuario()));
+                reporte.setUsuario(usuario);
+            }
+            
             Reporte nuevo = reporteService.crear(reporte);
             return ResponseEntity.status(HttpStatus.CREATED).body(nuevo);
         } catch (RuntimeException e) {

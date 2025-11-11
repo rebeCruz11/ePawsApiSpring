@@ -17,9 +17,9 @@ public class RegistroMedico {
     private Integer idRegistro;
 
     @ManyToOne
-    @JoinColumn(name = "id_animal", nullable = false)
-    @NotNull(message = "El animal es obligatorio")
-    private Animal animal;
+    @JoinColumn(name = "id_reporte", nullable = false)
+    @NotNull(message = "El reporte es obligatorio")
+    private Reporte reporte;
 
     @ManyToOne
     @JoinColumn(name = "id_veterinaria")

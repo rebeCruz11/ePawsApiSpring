@@ -66,6 +66,10 @@ public class Reporte {
     @JsonIgnore
     private List<ImagenReporte> imagenes;
 
+    @OneToMany(mappedBy = "reporte", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<RegistroMedico> registrosMedicos;
+
     @PrePersist
     protected void onCreate() {
         fechaReporte = LocalDateTime.now();

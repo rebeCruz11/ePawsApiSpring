@@ -62,9 +62,6 @@ public class Animal {
     @JsonIgnore
     private List<Adopcion> adopciones;
 
-    @OneToMany(mappedBy = "animal", cascade = CascadeType.ALL)
-    @JsonIgnore
-    private List<RegistroMedico> registrosMedicos;
 
     @PrePersist
     protected void onCreate() {

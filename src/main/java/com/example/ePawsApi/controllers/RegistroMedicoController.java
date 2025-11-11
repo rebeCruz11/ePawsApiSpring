@@ -32,9 +32,9 @@ public class RegistroMedicoController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/animal/{idAnimal}")
-    public ResponseEntity<List<RegistroMedico>> obtenerPorAnimal(@PathVariable Integer idAnimal) {
-        return ResponseEntity.ok(registroMedicoService.obtenerPorAnimal(idAnimal));
+    @GetMapping("/reporte/{idReporte}")
+    public ResponseEntity<List<RegistroMedico>> obtenerPorReporte(@PathVariable Integer idReporte) {
+        return ResponseEntity.ok(registroMedicoService.obtenerPorReporte(idReporte));
     }
 
     @GetMapping("/veterinaria/{idVeterinaria}")

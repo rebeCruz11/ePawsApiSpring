@@ -7,7 +7,7 @@ import java.util.List;
 
 @Repository
 public interface RegistroMedicoRepository extends JpaRepository<RegistroMedico, Integer> {
-    List<RegistroMedico> findByAnimalIdAnimal(Integer idAnimal);
+    List<RegistroMedico> findByReporteIdReporte(Integer idReporte);
     List<RegistroMedico> findByVeterinariaIdVeterinaria(Integer idVeterinaria);
     List<RegistroMedico> findByTipoAtencion(RegistroMedico.TipoAtencion tipoAtencion);
 }

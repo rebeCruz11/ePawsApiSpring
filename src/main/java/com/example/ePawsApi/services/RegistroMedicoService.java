@@ -21,8 +21,8 @@ public class RegistroMedicoService {
         return registroMedicoRepository.findById(id);
     }
 
-    public List<RegistroMedico> obtenerPorAnimal(Integer idAnimal) {
-        return registroMedicoRepository.findByAnimalIdAnimal(idAnimal);
+    public List<RegistroMedico> obtenerPorReporte(Integer idReporte) {
+        return registroMedicoRepository.findByReporteIdReporte(idReporte);
     }
 
     public List<RegistroMedico> obtenerPorVeterinaria(Integer idVeterinaria) {
